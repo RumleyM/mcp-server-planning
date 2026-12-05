@@ -100,7 +100,7 @@ Mapping responses and handling errors. Open-Meteo's JSON is bigger than any sing
 
 d. Prompt Context & Parameter Extraction
 
-In the Module 4 app a form did this job. it collected the city name and checked it before any fetch happened. In an MCP design there is no form so the prompts do the collecting instead. Put simply the prompt is the form except the conversation fills it in.
+In the Module 4 app a form did this job. It collected the city name and checked it before any fetch happened. In an MCP design there is no form so the prompts do the collecting instead. Put simply the prompt is the form except the conversation fills it in.
 
 The prompts structure the conversation so the model gets the parameters the tools need. daily_weather_briefing tells the model to get the city first then the unit if none was given and only then call the summary tool. outdoor_plan_check tells it to pull the city activity and time window out of what the user said — "training tomorrow morning" gives an activity and a morning window to check. For a favorites change the prompt first has the model read weather://favorites so it asks "which favorite do you mean?" from the real list instead of guessing an id. When a needed parameter is missing the instruction is to ask the user not to invent a value.
 
@@ -126,6 +126,6 @@ f. Implementation Steps
 4. Resource definitions. Add weather://forecast/{latitude},{longitude} weather://favorites and the weather://codes table.
 5. Prompt templates. Add the three prompts each written to gather its parameters before any tool is called.
 6. Integration testing with an MCP test client. Connect with the MCP inspector over stdio and confirm the listing calls return everything with valid schemas. Call each tool with known inputs — Spartanburg SC is my test case — and compare the numbers against the raw Open-Meteo JSON for the same request. They have to match. Then test the failure cases on purpose: a misspelled city a latitude of 999 days set to 40. Each one should come back as a readable message not a crash.
-7. Final review and documentation of the server contract. Write the README with this plan's tool resource and prompt tables how to start the server and the host configuration a user pastes to connect it. Note where the built server differs from the plan and why.
+7. Final review and documentation of the server contract. Write the README with this plan's tool resource and prompt lists how to start the server and the host configuration a user pastes to connect it. Note where the built server differs from the plan and why.
 
 The lesson I took away from this assignment is that the weather data never changed. In Module 4 a person asked through a form. Here a model asks through tools. Underneath it is the same Open-Meteo API and the same REST ideas — resources with addresses requests that carry everything they need. What changed is the interface layer in the middle — that is what interoperability has meant in every module of this course: each layer only knows the one below it through a defined interface.
